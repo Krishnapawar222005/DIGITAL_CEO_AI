@@ -920,10 +920,7 @@ async def analyze_question(request: AnalyzeRequest):
                     for part in event.content.parts:
                         if part.text:
                             raw_ceo_synthesis += part.text
-                # Capture tool execution events to extract generated PDF path
-                if event.type == "tool_response" or event.type == "function_response":
-                    # Check for output path returned by generate_report_tool
-                    pass
+
                 
         # Parse the structured text output
         parsed = parse_ceo_synthesis(raw_ceo_synthesis)
