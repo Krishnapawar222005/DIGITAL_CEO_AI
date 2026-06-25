@@ -309,20 +309,20 @@ if st.session_state.selected_session_id and not st.session_state.active_analysis
                 st.markdown(f"### 💼 Analysis for: *\"{session['question']}\"*")
             with header_col2:
                 pdf_download_url = f"{API_URL}/reports/{session['session_id']}"
-                st.markdown(f"""
-                <a href="{pdf_download_url}" target="_blank">
-                    <button style="
-                        background-color: #319795;
-                        color: white;
-                        border: none;
-                        padding: 10px 20px;
-                        border-radius: 8px;
-                        font-weight: bold;
-                        cursor: pointer;
-                        width: 100%;
-                    ">📥 Download Executive PDF</button>
-                </a>
-                """, unsafe_allow_html=True)
+                try:
+                    pdf_response = requests.get(pdf_download_url)
+                    if pdf_response.status_code == 200:
+                        st.download_button(
+                            label="📥 Download Executive PDF",
+                            data=pdf_response.content,
+                            file_name=f"Executive_Brief_{session['session_id'][:8]}.pdf",
+                            mime="application/pdf",
+                            use_container_width=True
+                        )
+                    else:
+                        st.error("Executive PDF is not ready yet.")
+                except Exception as e:
+                    st.error(f"Error loading PDF: {str(e)}")
                 
             st.write("")
             

@@ -10,8 +10,10 @@ backend = subprocess.Popen(backend_cmd)
 # Give uvicorn a moment to start and bind port
 time.sleep(2)
 
-print("Starting Streamlit Frontend on port 8501...")
-frontend_cmd = [sys.executable, "-m", "streamlit", "run", "frontend/streamlit_app.py", "--server.port", "8501", "--server.address", "0.0.0.0"]
+# Streamlit should listen on the port specified by the cloud provider, defaulting to 8501
+port = os.environ.get("PORT", "8501")
+print(f"Starting Streamlit Frontend on port {port}...")
+frontend_cmd = [sys.executable, "-m", "streamlit", "run", "frontend/streamlit_app.py", "--server.port", port, "--server.address", "0.0.0.0"]
 frontend = subprocess.Popen(frontend_cmd)
 
 try:
